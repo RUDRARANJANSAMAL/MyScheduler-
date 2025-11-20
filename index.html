@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>My Scheduler — Final</title>
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2f7df0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./index.css">
+</head>
+<body>
+
+<!-- NAV -->
+<div class="navbar">
+  <div>
+    <div class="brand">MyScheduler</div>
+    <div class="tagline">Stay on top of your day</div>
+  </div>
+
+  <div class="nav-controls">
+    <input type="date" id="datePicker" />
+    <button id="addBtn">➕ Add Task</button>
+
+    <div class="menu-wrapper">
+      <button id="dotBtn" class="menu-btn">⋮</button>
+      <div id="menuBox" class="menu-box">
+        <div id="openHistoryItem" class="menu-item">📘 View History</div>
+        <div id="resetDayItem" class="menu-item">🗑 Reset Tasks</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="panel">
+    <div class="header-row">
+      <div class="left-header">
+        <h3 class="section-title">Tasks — <span id="labelDate"></span></h3>
+        <button id="backHome" class="btn cancel">Back to Today</button>
+      </div>
+      <div id="countInfo" class="small"></div>
+    </div>
+
+    <div id="taskList" class="task-list"></div>
+    <div id="emptyPlaceholder" class="empty">No tasks for this date.</div>
+  </div>
+</div>
+
+<!-- TASK MODAL -->
+<div id="modal" class="modal-bg">
+  <div class="modal-box">
+    <h3 id="modalTitle">Add Task</h3>
+
+    <input id="taskTitle" type="text" placeholder="Task title"/>
+
+    <div class="row">
+      <!-- IMPORTANT: custom 12-hour input (text) + AM/PM -->
+      <input id="taskTime" type="text" placeholder="hh:mm (e.g. 09:15)" aria-label="time" />
+      <select id="ampm">
+        <option value="AM">AM</option>
+        <option value="PM">PM</option>
+      </select>
+    </div>
+
+    <textarea id="taskDesc" placeholder="Description (optional)"></textarea>
+
+    <div class="row" style="margin-top:10px;">
+      <select id="taskCategory"></select>
+      <button id="addCategoryBtn" class="btn cancel" style="padding:8px 12px;">+ Category</button>
+    </div>
+
+    <div id="newCatRow" class="row" style="display:none;margin-top:10px;">
+      <input id="newCategoryName" type="text" placeholder="New category" />
+      <input id="newCategoryColor" type="color" value="#4f9ef7" style="width:60px"/>
+      <button id="saveCategoryBtn" class="btn save">Add</button>
+      <button id="cancelCategoryBtn" class="btn cancel">Cancel</button>
+    </div>
+
+    <div class="modal-footer">
+      <button id="cancelBtn" class="btn cancel">Close</button>
+      <button id="saveBtn" class="btn save">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM -->
+<div id="confirm" class="confirm-bg">
+  <div class="confirm-box">
+    <h3 id="confirmTitle">Confirm</h3>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button id="confirmCancel" class="confirm-cancel">Cancel</button>
+      <button id="confirmOk" class="confirm-danger">Yes</button>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<div id="historyPanel" class="history-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <strong>History</strong>
+    <button id="closeHistory" class="btn cancel">Close</button>
+  </div>
+
+  <div id="historyList"></div>
+  <div id="noHistory" class="empty">No past records</div>
+</div>
+
+<!-- FLOATING ADD BUTTON -->
+<div id="floatingAdd" class="floating-add-btn" title="Add Task">+</div>
+<div class="fab-tooltip">Add Task</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+<script src="./index.js"></script>
+</body>
+</html>
